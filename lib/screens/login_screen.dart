@@ -1,3 +1,4 @@
+import 'package:actividad4/core/routes.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 
@@ -117,7 +118,7 @@ class _LoginScreenState extends State<LoginScreen> {
     if (_formKey.currentState!.validate()) {
       if (_userController.text == 'user' &&
           _passwordController.text == 'pass12345') {
-        context.go('/home');
+        Navigator.pushReplacementNamed(context, Routes.home);
       }
     }
   }

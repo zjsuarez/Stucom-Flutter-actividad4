@@ -1,3 +1,4 @@
+import 'package:actividad4/core/app_routes.dart';
 import 'package:flutter/material.dart';
 import 'core/routes.dart'; // Impo
 
@@ -10,11 +11,12 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp.router(
+    return MaterialApp(
       title: 'Actividad 4',
-      routerConfig: AppRouter.getAppRoutes(),
       debugShowCheckedModeBanner: false,
       theme: ThemeData(primarySwatch: Colors.blue),
+      initialRoute: Routes.splash,
+      routes: appRoutes,
     );
   }
 }
