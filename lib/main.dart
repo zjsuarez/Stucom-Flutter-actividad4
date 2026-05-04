@@ -1,6 +1,6 @@
 import 'package:actividad4/core/app_routes.dart';
 import 'package:flutter/material.dart';
-import 'core/routes.dart'; // Impo
+import 'core/routes.dart';
 
 void main() {
   runApp(const MainApp());

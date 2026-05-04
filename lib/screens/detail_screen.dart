@@ -1,4 +1,6 @@
+import 'package:actividad4/core/routes.dart';
 import 'package:flutter/material.dart';
+import 'package:actividad4/screens/home_screen.dart';
 
 class DetailScreen extends StatelessWidget {
   final String cityName;
@@ -65,9 +67,34 @@ class DetailScreen extends StatelessWidget {
                 fit: BoxFit.cover,
               ),
             ),
-
+            const SizedBox(height: 20),
+            ElevatedButton.icon(
+              onPressed: () {
+                showDialog<String>(
+                  context: context,
+                  builder: (BuildContext context) => AlertDialog(
+                    title: const Text('Are you sure?'),
+                    actions: [
+                      TextButton(
+                        onPressed: () => Navigator.pop(context),
+                        child: const Text('No'),
+                      ),
+                      TextButton(
+                        onPressed: () {
+                          cities.removeWhere((city) => city['tag'] == cityName);
+                          Navigator.pop(context); 
+                          Navigator.pushReplacementNamed(context, Routes.home);
+                        },
+                        child: const Text('Yes'),
+                      ),
+                    ],
+                  ),
+                );
+              },
+              icon: const Icon(Icons.delete, color: Colors.red),
+              label: const Text('Remove City', style: TextStyle(color: Colors.red)),
+            ),
             const SizedBox(height: 30),
-
             Container(
               margin: const EdgeInsets.all(20),
               padding: const EdgeInsets.all(20),
